@@ -2,7 +2,7 @@
 
 Peer-to-peer file transfer in the browser. Files go straight between devices over WebRTC and are never uploaded to a server.
 
-**Website:** https://fluxbykingupe.vercel.app · **Code:** https://github.com/KING-UPE/FluX
+**Website:** https://flux.upendradasanayaka.com · **Code:** https://github.com/KING-UPE/FluX
 
 ## Features
 

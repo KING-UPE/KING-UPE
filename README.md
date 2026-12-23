@@ -20,7 +20,7 @@ A desktop app that finds your projects, runs their scripts and stops ghost proce
 
 ### [FluX](https://github.com/KING-UPE/FluX)
 
-Send files and folders straight from one device to another in the browser, with nothing uploaded to a server. **[Website](https://fluxbykingupe.vercel.app)** · **[Code](https://github.com/KING-UPE/FluX)** · **[Documentation](docs/flux.md)**
+Send files and folders straight from one device to another in the browser, with nothing uploaded to a server. **[Website](https://flux.upendradasanayaka.com)** · **[Code](https://github.com/KING-UPE/FluX)** · **[Documentation](docs/flux.md)**
 
 ### More projects
 

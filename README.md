@@ -2,7 +2,7 @@
 
 I build web apps with Next.js and React, desktop apps with Rust and Tauri, and Android apps with Kotlin and Java. I work as a Full Stack Developer at W3S Solutions, and I'm in the final year of a BSc (Hons) in Computer Science.
 
-**[Portfolio](https://upendradasanayaka.vercel.app)** · **[LinkedIn](https://www.linkedin.com/in/upendra-dasanayaka/)** · **[DEV](https://dev.to/kingupe)** · **[YouTube](https://www.youtube.com/@upendra_dasanayaka)** · **[X](https://x.com/Upe_Dasanayaka)** · **[Email](mailto:upendrauniversity@gmail.com)**
+**[Portfolio](https://upendradasanayaka.com)** · **[LinkedIn](https://www.linkedin.com/in/upendra-dasanayaka/)** · **[DEV](https://dev.to/kingupe)** · **[YouTube](https://www.youtube.com/@upendra_dasanayaka)** · **[X](https://x.com/Upe_Dasanayaka)** · **[Email](mailto:upendrauniversity@gmail.com)**
 
 ## Featured projects
 

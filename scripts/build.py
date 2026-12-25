@@ -4,7 +4,8 @@ python scripts/build.py          draw from the saved data
 python scripts/build.py --fetch  first refresh data/ from the GitHub API
 
 Everything is generated here so the profile stays cohesive, dependency-free
-and auto-updates weekly through .github/workflows/charts.yml.
+and auto-updates weekly through .github/workflows/charts.yml. Brand icons are
+baked into data/icons.json (from simple-icons) so no network is needed to draw.
 """
 import json, os, sys, urllib.request
 from html import escape
@@ -16,6 +17,7 @@ OWNER = "KING-UPE"
 REPOS = ["DevDeck", "FluX", "Fish_Game", "SortFlow", "AlphaBetz", "GoalGains",
          "MathWay", "santa-secret-cipher", "F1Analyzer"]
 W = 840
+ICONS = json.loads((ROOT / "data/icons.json").read_text())
 
 # ---- palette (calm slate, soft desaturated accents) ----------------------
 BG, BG_END = "#141a24", "#1b2230"
@@ -23,6 +25,7 @@ PANEL, LINE, TRACK = "#1a212e", "#2c3545", "#242d3c"
 TEXT, MUTED, FAINT = "#e8ebf2", "#98a1b3", "#6c768c"
 VIOLET, INDIGO, TEAL, AMBER, PINK, GREEN = (
     "#8f9cf2", "#7e8ce6", "#59c6b2", "#dcb579", "#c69ad6", "#7fcb9b")
+ICON_FALLBACK = "#c9d2ea"   # for brand logos whose own colour is near-black
 FONT = ("font-family=\"'Segoe UI',system-ui,-apple-system,"
         "Helvetica,Arial,sans-serif\"")
 
@@ -47,26 +50,58 @@ def esc(s):
     return escape(str(s))
 
 
-def text(x, y, s, size=15, fill=TEXT, weight=400, anchor="start", spacing=None,
-         opacity=None, extra=""):
+def text(x, y, s, size=15, fill=TEXT, weight=400, anchor="start", spacing=None):
     sp = f' letter-spacing="{spacing}"' if spacing else ""
-    op = f' opacity="{opacity}"' if opacity is not None else ""
     return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" '
-            f'font-weight="{weight}" text-anchor="{anchor}"{sp}{op}{extra}>'
-            f'{esc(s)}</text>')
+            f'font-weight="{weight}" text-anchor="{anchor}"{sp}>{esc(s)}</text>')
 
 
-def save(name, height, label, body, defs=""):
-    (ROOT / "assets" / name).write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" '
-        f'width="{W}" height="{height}" role="img" aria-label="{esc(label)}" '
-        f'{FONT}>{defs}'
-        f'<rect x=".5" y=".5" width="{W-1}" height="{height-1}" rx="16" '
-        f'fill="url(#bg)" stroke="{LINE}"/>{"".join(body)}</svg>\n',
-        encoding="utf-8")
+def icon_color(hexv):
+    h = hexv.lstrip("#")
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    return hexv if (0.299 * r + 0.587 * g + 0.114 * b) >= 72 else ICON_FALLBACK
 
 
-def bg_defs(extra=""):
+def icon(slug, left, cy, size=16):
+    ic = ICONS[slug]
+    sc = size / 24
+    return (f'<g transform="translate({left:.1f},{cy - size/2:.1f}) '
+            f'scale({sc:.4f})"><path d="{ic["d"]}" '
+            f'fill="{icon_color(ic["hex"])}"/></g>')
+
+
+def ichip(x, y, label, slug, h=30):
+    w = 42 + len(label) * 7.7
+    return (f'<g transform="translate({x},{y})">'
+            f'<rect width="{w:.0f}" height="{h}" rx="{h/2}" fill="{TRACK}" '
+            f'stroke="{LINE}"/>{icon(slug, 11, h/2, 16)}'
+            f'{text(34, h/2 + 5, label, 13, TEXT, 500)}</g>'), w
+
+
+def bar(x, y, width, share, fill, h=12):
+    return (f'<rect x="{x}" y="{y}" width="{width}" height="{h}" rx="{h/2}" '
+            f'fill="{TRACK}"/>'
+            f'<rect x="{x}" y="{y}" width="{max(h, width*share):.1f}" '
+            f'height="{h}" rx="{h/2}" fill="{fill}"/>')
+
+
+def glow(cx, cy, rx, ry, grad, opacity, rad, dur, cw=True):
+    sweep = 1 if cw else 0
+    path = (f"M{-rad},0 A{rad},{rad*0.62:.0f} 0 0 {sweep} {rad},0 "
+            f"A{rad},{rad*0.62:.0f} 0 0 {sweep} {-rad},0 Z")
+    return (f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" '
+            f'fill="url(#{grad})" opacity="{opacity}">'
+            f'<animateMotion dur="{dur}s" repeatCount="indefinite" '
+            f'calcMode="paced" path="{path}"/></ellipse>')
+
+
+def glow_layer(h):
+    """Subtle, slowly circulating ambient glow for a standard panel."""
+    return (glow(705, h * 0.30, 150, 110, "glowV", 0.8, 20, 32, True)
+            + glow(135, h * 0.82, 160, 110, "glowT", 0.7, 22, 36, False))
+
+
+def defs():
     return (
         '<defs>'
         f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
@@ -82,23 +117,29 @@ def bg_defs(extra=""):
         f'<radialGradient id="glowT" cx="0.5" cy="0.5" r="0.5">'
         f'<stop offset="0" stop-color="{TEAL}" stop-opacity="0.16"/>'
         f'<stop offset="1" stop-color="{TEAL}" stop-opacity="0"/></radialGradient>'
-        f'{extra}</defs>')
+        '<clipPath id="card"><rect x=".5" y=".5" width="%d" height="@H@" '
+        'rx="16"/></clipPath></defs>' % (W - 1))
 
 
-def chip(x, y, label, color, w=None, h=28):
-    w = w or (len(label) * 8.4 + 34)
-    return (f'<g transform="translate({x},{y})">'
-            f'<rect width="{w:.0f}" height="{h}" rx="{h/2}" fill="{TRACK}" '
-            f'stroke="{LINE}"/>'
-            f'<circle cx="17" cy="{h/2}" r="4" fill="{color}"/>'
-            f'{text(30, h/2+5, label, 13, TEXT, 500)}</g>'), w
+def save(name, height, label, body, glow_body=""):
+    d = defs().replace("@H@", str(height - 1))
+    clip = (f'<g clip-path="url(#card)">{glow_body}</g>') if glow_body else ""
+    (ROOT / "assets" / name).write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" '
+        f'width="{W}" height="{height}" role="img" aria-label="{esc(label)}" '
+        f'{FONT}>{d}'
+        f'<rect x=".5" y=".5" width="{W-1}" height="{height-1}" rx="16" '
+        f'fill="url(#bg)" stroke="{LINE}"/>{clip}{"".join(body)}</svg>\n',
+        encoding="utf-8")
 
 
-def bar(x, y, width, share, fill, h=12):
-    return (f'<rect x="{x}" y="{y}" width="{width}" height="{h}" rx="{h/2}" '
-            f'fill="{TRACK}"/>'
-            f'<rect x="{x}" y="{y}" width="{max(h, width*share):.1f}" '
-            f'height="{h}" rx="{h/2}" fill="{fill}"/>')
+def heading(title, subtitle=None, y=48):
+    b = [text(32, y, title, 21, TEXT, 700),
+         f'<rect x="32" y="{y+12}" width="54" height="3" rx="1.5" '
+         f'fill="url(#accent)"/>']
+    if subtitle:
+        b.append(text(32, y + 34, subtitle, 13, MUTED))
+    return b
 
 
 # ---- widgets -------------------------------------------------------------
@@ -108,41 +149,14 @@ def hero():
              "Android \u2014 Kotlin & Java",
              "Capture the Flag player"]
     H, dur = 220, len(roles) * 3
+    gb = (glow(720, 40, 195, 155, "glowV", 0.9, 26, 30, True)
+          + glow(90, 210, 205, 155, "glowT", 0.85, 30, 30, False))
     b = []
-    # glow blobs that circulate on a closed path at constant speed, so the
-    # loop has no seam, with eased "breathing". SMIL animates on GitHub.
-    EASE = ('calcMode="spline" keyTimes="0;0.5;1" '
-            'keySplines="0.45 0 0.55 1;0.45 0 0.55 1"')
-    b.append(f'<ellipse cx="720" cy="40" rx="190" ry="150" fill="url(#glowV)" '
-             f'opacity="0.9">'
-             f'<animateMotion dur="20s" repeatCount="indefinite" '
-             f'calcMode="paced" path="M-46,0 A46,28 0 0 1 46,0 '
-             f'A46,28 0 0 1 -46,0 Z"/>'
-             f'<animate attributeName="rx" values="190;220;190" dur="10s" '
-             f'repeatCount="indefinite" {EASE}/>'
-             f'<animate attributeName="ry" values="150;174;150" dur="10s" '
-             f'repeatCount="indefinite" {EASE}/>'
-             f'<animate attributeName="opacity" values="0.8;1;0.8" dur="10s" '
-             f'repeatCount="indefinite" {EASE}/></ellipse>'
-             f'<ellipse cx="90" cy="210" rx="200" ry="150" fill="url(#glowT)" '
-             f'opacity="0.85">'
-             f'<animateMotion dur="20s" repeatCount="indefinite" '
-             f'calcMode="paced" path="M52,0 A52,30 0 0 0 -52,0 '
-             f'A52,30 0 0 0 52,0 Z"/>'
-             f'<animate attributeName="rx" values="200;228;200" dur="20s" '
-             f'repeatCount="indefinite" {EASE}/>'
-             f'<animate attributeName="ry" values="150;176;150" dur="20s" '
-             f'repeatCount="indefinite" {EASE}/>'
-             f'<animate attributeName="opacity" values="0.7;0.95;0.7" dur="20s" '
-             f'repeatCount="indefinite" {EASE}/></ellipse>')
-    # kicker
     b.append(f'<text x="42" y="56" font-size="13" fill="{VIOLET}" '
              f'font-weight="700" letter-spacing="3">SOFTWARE ENGINEER'
              f'<tspan fill="{MUTED}" font-weight="600">   \u00b7   SRI LANKA'
              f'</tspan></text>')
-    # name
     b.append(text(40, 104, "Upendra Dasanayaka", 44, TEXT, 800))
-    # rotating role line (fades through, first role shown when static)
     b.append(f'<text x="44" y="146" font-size="19" fill="{INDIGO}" '
              f'font-weight="700">\u203a</text>')
     for i, r in enumerate(roles):
@@ -153,32 +167,28 @@ def hero():
             f'<animate attributeName="opacity" values="0;1;1;0;0" '
             f'keyTimes="0;0.03;0.22;0.25;1" dur="{dur}s" begin="{i*3}s" '
             f'repeatCount="indefinite"/></text>')
-    # animated gradient underline with a travelling highlight
-    b.append(f'<rect x="42" y="166" width="300" height="5" rx="2.5" '
-             f'fill="url(#accent)"/>')
+    b.append('<rect x="42" y="166" width="300" height="5" rx="2.5" '
+             'fill="url(#accent)"/>')
     b.append('<rect x="42" y="166" width="60" height="5" rx="2.5" '
              'fill="#ffffff" opacity="0.28"><animate attributeName="x" '
              'values="42;282;42" dur="4.5s" repeatCount="indefinite"/></rect>')
-    # tech chips
-    chips = [("Next.js", VIOLET), ("React", TEAL), ("TypeScript", INDIGO),
-             ("Rust", AMBER), ("Tauri", PINK)]
+    chips = [("Next.js", "nextdotjs"), ("React", "react"),
+             ("TypeScript", "typescript"), ("Rust", "rust"), ("Tauri", "tauri")]
     x = 42
-    for name, c in chips:
-        g, w = chip(x, 184, name, c)
+    for name, slug in chips:
+        g, w = ichip(x, 182, name, slug, 30)
         b.append(g)
         x += w + 8
     save("header.svg", H,
-         "Upendra Dasanayaka, software engineer from Sri Lanka. "
-         "Full-stack web with Next.js and React, desktop apps with Rust and "
-         "Tauri, Android with Kotlin and Java, and Capture the Flag player.",
-         b, bg_defs())
+         "Upendra Dasanayaka, software engineer from Sri Lanka. Full-stack web "
+         "with Next.js and React, desktop apps with Rust and Tauri, Android "
+         "with Kotlin and Java, and Capture the Flag player.", b, gb)
 
 
 def stats():
     cards = [("9", "projects built"), ("3", "products shipped"),
              ("Top 0.5%", "Huntress CTF"), ("9", "languages")]
-    H = 104
-    gap = 16
+    H, gap = 104, 16
     cw = (W - 32 - gap * (len(cards) - 1)) / len(cards)
     accents = [VIOLET, TEAL, AMBER, INDIGO]
     b = []
@@ -193,37 +203,37 @@ def stats():
         b.append(text(cx, 78, lab, 13, MUTED, 500, "middle"))
     save("stats.svg", H,
          "9 projects built, 3 products shipped, top 0.5% at Huntress CTF, "
-         "9 programming languages.", b, bg_defs())
+         "9 programming languages.", b, glow_layer(H))
 
 
 def stack():
     groups = [
-        ("Frontend", [("React", TEAL), ("Next.js", VIOLET),
-                       ("TypeScript", INDIGO), ("Tailwind", TEAL)]),
-        ("Backend", [("Node.js", GREEN), ("PostgreSQL", INDIGO),
-                     ("Prisma", VIOLET), ("REST APIs", MUTED)]),
-        ("Desktop", [("Rust", AMBER), ("Tauri", PINK)]),
-        ("Mobile", [("Kotlin", VIOLET), ("Java", AMBER)]),
-        ("Security", [("Capture the Flag", TEAL), ("Linux", AMBER),
-                      ("Networking", INDIGO)]),
-        ("Tools", [("Git", AMBER), ("Python", INDIGO), ("C++", PINK)]),
+        ("Frontend", [("React", "react"), ("Next.js", "nextdotjs"),
+                      ("TypeScript", "typescript"), ("Tailwind", "tailwindcss")]),
+        ("Backend", [("Node.js", "nodedotjs"), ("PostgreSQL", "postgresql"),
+                     ("Prisma", "prisma")]),
+        ("Desktop", [("Rust", "rust"), ("Tauri", "tauri")]),
+        ("Mobile", [("Android", "android"), ("Kotlin", "kotlin"),
+                    ("Java", "openjdk")]),
+        ("Security", [("TryHackMe", "tryhackme"), ("Linux", "linux"),
+                      ("Wireshark", "wireshark")]),
+        ("Tools", [("Git", "git"), ("Python", "python"), ("C++", "cplusplus"),
+                   ("Figma", "figma")]),
     ]
-    b = [text(32, 48, "Tech I build with", 21, TEXT, 700),
-         f'<rect x="32" y="60" width="54" height="3" rx="1.5" '
-         f'fill="url(#accent)"/>']
-    y = 92
+    b = heading("Tech I build with")
+    y = 86
     for label, items in groups:
-        b.append(text(32, y + 19, label, 14, MUTED, 600))
+        b.append(text(32, y + 20, label, 14, MUTED, 600))
         x = 150
-        for name, c in items:
-            g, w = chip(x, y, name, c)
+        for name, slug in items:
+            g, w = ichip(x, y, name, slug, 32)
             b.append(g)
             x += w + 8
-        y += 44
-    save("stack.svg", y + 4,
+        y += 46
+    save("stack.svg", y + 6,
          "Tech stack: " + "; ".join(
              f"{g} \u2014 {', '.join(n for n, _ in it)}" for g, it in groups),
-         b, bg_defs())
+         b, glow_layer(y + 6))
 
 
 def languages():
@@ -231,20 +241,18 @@ def languages():
     total = sum(data.values())
     top = sorted(data.items(), key=lambda kv: -kv[1])[:8]
     biggest = top[0][1]
-    b = [text(32, 48, "Languages I build with", 21, TEXT, 700),
-         f'<rect x="32" y="60" width="54" height="3" rx="1.5" '
-         f'fill="url(#accent)"/>',
-         text(32, 82, f"Share of code across {len(REPOS)} of my own public "
-              f"projects", 13, MUTED)]
+    b = heading("Languages I build with",
+                f"Share of code across {len(REPOS)} of my own public projects")
     for i, (lang, size) in enumerate(top):
         y = 108 + i * 30
         pct = f"{size/total:.0%}" if size / total >= .01 else "<1%"
         b += [text(32, y + 11, lang, 14),
               bar(150, y, 590, size / biggest, "url(#accent)"),
               text(808, y + 11, pct, 14, TEXT, 600, "end")]
-    save("languages.svg", 108 + len(top) * 30 + 12,
+    H = 108 + len(top) * 30 + 12
+    save("languages.svg", H,
          "Languages: " + ", ".join(f"{l} {s/total:.0%}" for l, s in top),
-         b, bg_defs())
+         b, glow_layer(H))
 
 
 def status():
@@ -252,9 +260,7 @@ def status():
             ("DevDeck", "Desktop app", "Released v1.1.2", 1, 1, TEAL),
             ("FluX", "Web app", "Live", 1, 1, TEAL),
             ("Blue Signal", "Game", "2 of 5 phases", 2, 5, AMBER)]
-    b = [text(32, 48, "What I'm shipping", 21, TEXT, 700),
-         f'<rect x="32" y="60" width="54" height="3" rx="1.5" '
-         f'fill="url(#accent)"/>']
+    b = heading("What I'm shipping")
     for i, (name, kind, state, done, parts, col) in enumerate(rows):
         y = 86 + i * 42
         b += [text(32, y + 11, name, 15, TEXT, 600),
@@ -266,25 +272,24 @@ def status():
             b.append(f'<rect x="{280 + p*(w+gap):.1f}" y="{y}" width="{w:.1f}" '
                      f'height="12" rx="6" fill="{fill}"/>')
         b.append(text(808, y + 11, state, 14, TEXT, 600, "end"))
-    save("status.svg", 86 + len(rows) * 42 + 8,
-         "; ".join(f"{r[0]}: {r[2]}" for r in rows), b, bg_defs())
+    H = 86 + len(rows) * 42 + 8
+    save("status.svg", H,
+         "; ".join(f"{r[0]}: {r[2]}" for r in rows), b, glow_layer(H))
 
 
 def ctf():
     rows = [("Huntress CTF \u2014 challenges solved", "65 / 65", 1.0),
             ("Huntress CTF \u2014 global placement", "35th of 6,951", (6951-35)/6951),
             ("ALGOXPLORE 1.0 \u2014 reached the final", "Top 15 of 450+", 435/450)]
-    b = [text(32, 48, "Capture the Flag", 21, TEXT, 700),
-         f'<rect x="32" y="60" width="54" height="3" rx="1.5" '
-         f'fill="url(#accent)"/>',
-         text(32, 82, "Played with team Zero_Day", 13, MUTED)]
+    b = heading("Capture the Flag", "Played with team Zero_Day")
     for i, (name, value, share) in enumerate(rows):
         y = 116 + i * 52
         b += [text(32, y, name, 14),
               text(808, y, value, 14, TEXT, 700, "end"),
               bar(32, y + 11, 776, share, TEAL)]
-    save("ctf.svg", 116 + len(rows) * 52 + 2,
-         "; ".join(f"{n}: {v}" for n, v, _ in rows), b, bg_defs())
+    H = 116 + len(rows) * 52 + 2
+    save("ctf.svg", H,
+         "; ".join(f"{n}: {v}" for n, v, _ in rows), b, glow_layer(H))
 
 
 if __name__ == "__main__":

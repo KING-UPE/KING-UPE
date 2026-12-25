@@ -1,26 +1,39 @@
-<img src="assets/header.svg" width="100%" alt="Upendra Dasanayaka, software engineer from Sri Lanka">
+<div align="center">
 
-I build web apps with Next.js and React, desktop apps with Rust and Tauri, and Android apps with Kotlin and Java. I work as a Full Stack Developer at W3S Solutions, and I'm in the final year of a BSc (Hons) in Computer Science.
+<a href="https://upendradasanayaka.com"><img src="assets/header.svg" width="100%" alt="Upendra Dasanayaka — software engineer from Sri Lanka"></a>
 
-**[Portfolio](https://upendradasanayaka.com)** · **[LinkedIn](https://www.linkedin.com/in/upendra-dasanayaka/)** · **[DEV](https://dev.to/kingupe)** · **[YouTube](https://www.youtube.com/@upendra_dasanayaka)** · **[X](https://x.com/Upe_Dasanayaka)** · **[Email](mailto:upendrauniversity@gmail.com)**
+I build web apps with **Next.js** and **React**, desktop apps with **Rust** and **Tauri**, and Android apps with **Kotlin** and **Java**.<br>Full Stack Developer at W3S Solutions and a final-year BSc (Hons) Computer Science student.
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-0d1330?style=for-the-badge&logo=googlechrome&logoColor=a78bfa)](https://upendradasanayaka.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0d1330?style=for-the-badge&logo=linkedin&logoColor=a78bfa)](https://www.linkedin.com/in/upendra-dasanayaka/)
+[![DEV](https://img.shields.io/badge/DEV-0d1330?style=for-the-badge&logo=devdotto&logoColor=a78bfa)](https://dev.to/kingupe)
+[![YouTube](https://img.shields.io/badge/YouTube-0d1330?style=for-the-badge&logo=youtube&logoColor=a78bfa)](https://www.youtube.com/@upendra_dasanayaka)
+[![X](https://img.shields.io/badge/X-0d1330?style=for-the-badge&logo=x&logoColor=a78bfa)](https://x.com/Upe_Dasanayaka)
+[![Email](https://img.shields.io/badge/Email-0d1330?style=for-the-badge&logo=gmail&logoColor=a78bfa)](mailto:upendrauniversity@gmail.com)
+
+<img src="assets/stats.svg" width="100%" alt="9 projects built, 3 products shipped, top 0.5% at Huntress CTF, 9 languages">
+
+</div>
 
 ## Featured projects
 
-### [WakeMeUp](https://wakemeup-app.vercel.app)
+### [WakeMeUp](https://wakemeup.upendradasanayaka.com)
 
-<a href="https://wakemeup-app.vercel.app"><img src="https://wakemeup-app.vercel.app/assets/img/share.jpg" width="100%" alt="WakeMeUp app showing 10 km to Kandy Railway Station"></a>
+<a href="https://wakemeup.upendradasanayaka.com"><img src="assets/wakemeup.png" width="100%" alt="WakeMeUp app showing 10 km to Kandy Railway Station"></a>
 
-A free GPS alarm for Android that wakes you before your bus or train stop. **[Website](https://wakemeup-app.vercel.app)** · **[Documentation](docs/wakemeup.md)**
+A free GPS alarm for Android that wakes you before your bus or train stop. **[Website](https://wakemeup.upendradasanayaka.com)** · **[Documentation](docs/wakemeup.md)**
 
-### [DevDeck](https://github.com/KING-UPE/DevDeck)
+### [DevDeck](https://king-upe.github.io/DevDeck/)
 
 <a href="https://king-upe.github.io/DevDeck/"><img src="assets/devdeck.png" width="100%" alt="DevDeck desktop app"></a>
 
-A desktop app that finds your projects, runs their scripts and stops ghost processes. **[Website](https://king-upe.github.io/DevDeck/)** · **[Code](https://github.com/KING-UPE/DevDeck)** · **[Documentation](docs/devdeck.md)**
+A desktop app that finds your projects, runs their scripts and stops ghost processes. Built with Rust and Tauri. **[Website](https://king-upe.github.io/DevDeck/)** · **[Code](https://github.com/KING-UPE/DevDeck)** · **[Documentation](docs/devdeck.md)**
 
-### [FluX](https://github.com/KING-UPE/FluX)
+### [FluX](https://flux.upendradasanayaka.com)
 
-Send files and folders straight from one device to another in the browser, with nothing uploaded to a server. **[Website](https://flux.upendradasanayaka.com)** · **[Code](https://github.com/KING-UPE/FluX)** · **[Documentation](docs/flux.md)**
+<a href="https://flux.upendradasanayaka.com"><img src="assets/flux.jpg" width="100%" alt="FluX peer-to-peer file transfer in the browser"></a>
+
+Send files and folders straight from one device to another in the browser over WebRTC, with nothing uploaded to a server and no size limit. **[Website](https://flux.upendradasanayaka.com)** · **[Code](https://github.com/KING-UPE/FluX)** · **[Documentation](docs/flux.md)**
 
 ### More projects
 
@@ -33,13 +46,11 @@ Send files and folders straight from one device to another in the browser, with 
 
 <img src="assets/status.svg" width="100%" alt="WakeMeUp, DevDeck and FluX are released. Blue Signal has 2 of 5 phases playable.">
 
-## Code
+<img src="assets/stack.svg" width="100%" alt="Tech stack: frontend, backend, desktop, mobile, security and tools">
 
-<img src="assets/languages.svg" width="100%" alt="Bar chart of the languages used in my own public projects">
+<img src="assets/languages.svg" width="100%" alt="Bar chart of the languages used across my own public projects">
 
-## Cybersecurity
-
-<img src="assets/ctf.svg" width="100%" alt="Huntress CTF: 65 of 65 challenges solved, 35th of 6,951 teams. ALGOXPLORE 1.0: top 15 of more than 450 teams.">
+<img src="assets/ctf.svg" width="100%" alt="Huntress CTF: 65 of 65 challenges solved, 35th of 6,951 teams. ALGOXPLORE 1.0: top 15 of 450+ teams.">
 
 My live TryHackMe progress:
 

@@ -109,28 +109,32 @@ def hero():
              "Capture the Flag player"]
     H, dur = 220, len(roles) * 3
     b = []
-    # slowly drifting, gently breathing glow blobs (SMIL; animates on GitHub)
-    b.append(
-        '<ellipse cx="720" cy="40" rx="190" ry="150" fill="url(#glowV)" '
-        'opacity="0.9">'
-        '<animateTransform attributeName="transform" type="translate" '
-        'values="0 0;-52 34;-18 52;0 0" dur="19s" repeatCount="indefinite"/>'
-        '<animate attributeName="rx" values="190;222;190" dur="12s" '
-        'repeatCount="indefinite"/>'
-        '<animate attributeName="ry" values="150;176;150" dur="12s" '
-        'repeatCount="indefinite"/>'
-        '<animate attributeName="opacity" values="0.8;1;0.8" dur="10s" '
-        'repeatCount="indefinite"/></ellipse>'
-        '<ellipse cx="90" cy="210" rx="200" ry="150" fill="url(#glowT)" '
-        'opacity="0.85">'
-        '<animateTransform attributeName="transform" type="translate" '
-        'values="0 0;54 -28;22 -48;0 0" dur="23s" repeatCount="indefinite"/>'
-        '<animate attributeName="rx" values="200;230;200" dur="14s" '
-        'repeatCount="indefinite"/>'
-        '<animate attributeName="ry" values="150;178;150" dur="14s" '
-        'repeatCount="indefinite"/>'
-        '<animate attributeName="opacity" values="0.7;0.95;0.7" dur="13s" '
-        'repeatCount="indefinite"/></ellipse>')
+    # glow blobs that circulate on a closed path at constant speed, so the
+    # loop has no seam, with eased "breathing". SMIL animates on GitHub.
+    EASE = ('calcMode="spline" keyTimes="0;0.5;1" '
+            'keySplines="0.45 0 0.55 1;0.45 0 0.55 1"')
+    b.append(f'<ellipse cx="720" cy="40" rx="190" ry="150" fill="url(#glowV)" '
+             f'opacity="0.9">'
+             f'<animateMotion dur="20s" repeatCount="indefinite" '
+             f'calcMode="paced" path="M-46,0 A46,28 0 0 1 46,0 '
+             f'A46,28 0 0 1 -46,0 Z"/>'
+             f'<animate attributeName="rx" values="190;220;190" dur="10s" '
+             f'repeatCount="indefinite" {EASE}/>'
+             f'<animate attributeName="ry" values="150;174;150" dur="10s" '
+             f'repeatCount="indefinite" {EASE}/>'
+             f'<animate attributeName="opacity" values="0.8;1;0.8" dur="10s" '
+             f'repeatCount="indefinite" {EASE}/></ellipse>'
+             f'<ellipse cx="90" cy="210" rx="200" ry="150" fill="url(#glowT)" '
+             f'opacity="0.85">'
+             f'<animateMotion dur="20s" repeatCount="indefinite" '
+             f'calcMode="paced" path="M52,0 A52,30 0 0 0 -52,0 '
+             f'A52,30 0 0 0 52,0 Z"/>'
+             f'<animate attributeName="rx" values="200;228;200" dur="20s" '
+             f'repeatCount="indefinite" {EASE}/>'
+             f'<animate attributeName="ry" values="150;176;150" dur="20s" '
+             f'repeatCount="indefinite" {EASE}/>'
+             f'<animate attributeName="opacity" values="0.7;0.95;0.7" dur="20s" '
+             f'repeatCount="indefinite" {EASE}/></ellipse>')
     # kicker
     b.append(f'<text x="42" y="56" font-size="13" fill="{VIOLET}" '
              f'font-weight="700" letter-spacing="3">SOFTWARE ENGINEER'

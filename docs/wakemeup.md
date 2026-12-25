@@ -2,7 +2,7 @@
 
 A free GPS alarm for Android. It rings by distance instead of time, so it still works when your bus or train is late.
 
-**Website and download:** https://wakemeup-app.vercel.app
+**Website and download:** https://wakemeup.upendradasanayaka.com
 
 ## How to use it
 

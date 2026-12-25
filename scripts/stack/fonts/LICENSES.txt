@@ -1,0 +1,15 @@
+title.ttf: Stick No Bills. body.ttf: Yaldevi. mono.ttf: JetBrains Mono.
+All three are under the SIL Open Font License 1.1: https://openfontlicense.org
+
+== stick-no-bills
+Copyright 2021 The Stick No Bills Project Authors (https://github.com/mooniak/stick-no-bills-font)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+== yaldevi
+Copyright 2021 The Yaldevi Project Authors (https://github.com/mooniak/yaldevi-font)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+== jetbrains-mono
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.

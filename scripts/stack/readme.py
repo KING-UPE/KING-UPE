@@ -1,5 +1,6 @@
-"""python3 scripts/stack/readme.py   redraw assets/stack/ and rebuild README.md (needs: pip install uharfbuzz fonttools)"""
-import stack, tower
+"""python3 scripts/stack/readme.py   redraw assets/stack/ and rebuild README.md (needs: pip install uharfbuzz fonttools)
+assets/room/ is filmed from the portfolio's own three.js room; this script does not make it."""
+import stack
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 stack.write(ROOT/"assets/stack")
@@ -8,6 +9,11 @@ DOCS = "https://github.com/KING-UPE/KING-UPE/blob/main/docs/"
 B, P = "14.285%", "16.66%"
 tiles = [
  T("1-desk","https://upendradasanayaka.com","Upendra Dasanayaka, software engineer from Sri Lanka, at his desk. Open the portfolio."),
+ T("1a-room","https://upendradasanayaka.com","Browser layer: my portfolio is a 3D room. Click to walk in."),
+ T("1b-left","https://upendradasanayaka.com","","4%"),
+ '<a href="https://upendradasanayaka.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/room/room.jpg"><source type="image/avif" srcset="assets/room/room.avif"><img src="assets/room/room.webp" width="88.18%" align="top" alt="A slow flight through the room: a neon sign that says I am Upendra, a desk with a monitor, keyboard and globe, a whiteboard with the career path, and a bookshelf where every book is a project."></picture></a>',
+ T("1c-right","https://upendradasanayaka.com","","7.8%"),
+ T("1d-foot","https://upendradasanayaka.com",""),
  T("2-wakemeup","https://wakemeup.upendradasanayaka.com","App layer: WakeMeUp, an Android alarm that wakes you before your bus or train stop."),
  T("3-devdeck","https://king-upe.github.io/DevDeck/","Process layer: DevDeck, a desktop app that runs your projects and stops ghost processes."),
  T("4-flux","https://flux.upendradasanayaka.com","Network layer: FluX sends files straight from one device to another."),
@@ -31,14 +37,4 @@ tiles = [
  T("11a-portfolio","https://upendradasanayaka.com","Portfolio",P), T("11b-linkedin","https://www.linkedin.com/in/upendra-dasanayaka/","LinkedIn",P), T("11c-dev","https://dev.to/kingupe","DEV",P),
  T("11d-youtube","https://www.youtube.com/@upendra_dasanayaka","YouTube",P), T("11e-x","https://x.com/Upe_Dasanayaka","X",P), T("11f-email","mailto:upendrauniversity@gmail.com","Email",P),
 ]
-(ROOT/"README.md").write_text(f'''<p>{"".join(tiles)}</p>
-
-<details>
-<summary><picture><img src="assets/stack/12-tower.svg" width="340" align="middle" alt="Turn the Blue Signal tower in 3D"></picture></summary>
-
-```stl
-{tower.stl()}
-```
-
-</details>
-''', encoding="utf-8")
+(ROOT/"README.md").write_text(f'<p>{"".join(tiles)}</p>\n', encoding="utf-8")

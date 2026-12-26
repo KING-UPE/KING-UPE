@@ -376,13 +376,20 @@ for i, (f, k) in enumerate(PORT):
           +icon(k, mx, y+92, 58, SOFT)+body([ICONS[k]["name"]], mx, y+184, 28, anchor="middle"))
     L(f, pt)
 
-# ================================================================== the button that opens the 3D tower
-KB = Y[11]+40
-css.append("@keyframes ro{to{stroke-dashoffset:-88}}.ro{animation:ro 3.4s linear infinite}")
-kq = f'<rect x="2" y="{KB+2}" width="616" height="106" rx="16" fill="#0f4159"/><rect x="2" y="{KB+2}" width="616" height="106" rx="16" fill="none" stroke="#9cc9cf" stroke-opacity=".5" stroke-width="3"/>'
-kq += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M44,{KB+82}L56,{KB+54}H84L96,{KB+82}ZL84,{KB+54}M96,{KB+82}L56,{KB+54}" stroke="#d9c3a0" stroke-width="4.5"/><path d="M56,{KB+54}L64,{KB+28}H76L84,{KB+54}L64,{KB+28}M56,{KB+54}L76,{KB+28}" stroke="#a9e4e8" stroke-width="2.6" stroke-dasharray="4 5"/><path class="ro" d="M28,{KB+72}a42,14 0 0 0 84,0a42,14 0 0 0 -84,0" stroke="{LAMP}" stroke-width="3.6" stroke-dasharray="62 26" pathLength="176"/></g>'
-kq += body(["Turn the Blue Signal tower in 3D"], 140, KB+66, 32, CREAM)
-L("12-tower", kq)
+# ================================================================== browser: the portfolio's real 3D room, playing in a window
+# (drawn in its own space, well below the rest; its tiles go between the desk and the app floor)
+E_ = 8000; EH = 252; VX, VW = 40, 881.8; VH = VW*9/16; EF = 78; E2 = E_+EH+VH; E3 = E2+EF
+defs.append(grad("rm12", E_, E3, [(0,"#1b1e47"),(1,"#332a5e")])); defs.append(rad("rl", 480, E_+EH+200, 700, [(0,"#8f6bff",.3),(.6,"#6d5bff",.08),(1,"#6d5bff",0)]))
+L(12, f'<rect x="-1" y="{E_-1}" width="1002" height="{E3-E_+2:.1f}" fill="url(#rm12)"/><rect y="{E_}" width="1000" height="{E3-E_:.1f}" fill="url(#dots)"/><circle cx="480" cy="{E_+EH+200}" r="700" fill="url(#rl)"/>')
+Y.append(E3); Yb, Y[11] = Y[11], E_; slab(12, "browser"); Y[11] = Yb; Y.pop()
+cable(12, f"M826,{E_}V{E_+32}Q826,{E_+46} 840,{E_+46}H960Q974,{E_+46} 974,{E_+60}V{E2+34:.1f}Q974,{E2+48:.1f} 960,{E2+48:.1f}H840Q826,{E2+48:.1f} 826,{E2+62:.1f}V{E3+2:.1f}")
+WB = "#0d1130"; by_ = E_+194; vb = E2+15
+rm = (f'<path d="M{VX-8},{E_+EH+4}V{by_+16}a16,16 0 0 1 16,-16H{VX+VW-8:.1f}a16,16 0 0 1 16,16V{vb-12:.1f}a12,12 0 0 1 -12,12H{VX+4}a12,12 0 0 1 -12,-12Z" fill="{WB}"/>'
+      f'<path d="M{VX-8},{E_+EH+4}V{by_+16}a16,16 0 0 1 16,-16H{VX+VW-8:.1f}a16,16 0 0 1 16,16V{vb-12:.1f}a12,12 0 0 1 -12,12H{VX+4}a12,12 0 0 1 -12,-12Z" fill="none" stroke="#a99bff" stroke-opacity=".42" stroke-width="2"/>')
+rm += "".join(f'<circle cx="{66+i*27}" cy="{by_+29}" r="8" fill="{c}"/>' for i,c in enumerate(("#e2735f","#f0bf69","#7fd0a0")))
+rm += f'<rect x="250" y="{by_+10}" width="462" height="38" rx="19" fill="#1d2350"/><path d="M276,{by_+27}v-4a6,6 0 0 1 12,0v4" fill="none" stroke="#9fdcb8" stroke-width="2.6"/><rect x="273" y="{by_+27}" width="18" height="13" rx="3" fill="#9fdcb8"/>'+mono("upendradasanayaka.com", 306, by_+36, 23, "#e6e9fb")
+rm += f'<path d="M868,{by_+20}h22m-22,9h22m-22,9h22" stroke="#8d95c4" stroke-width="3" stroke-linecap="round"/>'
+L(12, rm); L("1a-room", title("This is my room", 64, E_+138, 92)+body(["My portfolio is", "a 3D room. Walk in."], 672, E_+106, 31))
 
 T_1 = lambda name, k: (name, 0, Y[k-1], W, Y[k]-Y[k-1], [k])
 TILES = [T_1("1-desk",1), T_1("2-wakemeup",2), T_1("3-devdeck",3), T_1("4-flux",4),
@@ -390,7 +397,7 @@ TILES = [T_1("1-desk",1), T_1("2-wakemeup",2), T_1("3-devdeck",3), T_1("4-flux",
     T_1("6-bluesignal",6), T_1("7-ctf",7), T_1("8-tools",8), ("9-docs",0,B_,W,190,[9,"9-docs"])]
 TILES += [(b[0], i*BW, B_+190, BW, Y[9]-B_-190, [9,b[0]]) for i,b in enumerate(BOOKS)]
 TILES += [("10a-post",0,C_,W/2,Y[10]-C_,[10,"10a-post"]), ("10b-post",W/2,C_,W/2,Y[10]-C_,[10,"10b-post"]), ("11-ports",0,D_,W,232,[11,"11-ports"])]
-TILES += [("12-tower",0,KB,620,110,["12-tower"])]
+TILES += [("1a-room",0,E_,W,EH,[12,"1a-room"]), ("1b-left",0,E_+EH,VX,VH,[12]), ("1c-right",VX+VW,E_+EH,78,VH,[12]), ("1d-foot",0,E2,W,EF,[12])]
 TILES += [(p_[0], i*PW, D_+232, PW, Y[11]-D_-232, [11,p_[0]]) for i,p_ in enumerate(PORT)]
 def write(out):
     out.mkdir(parents=True, exist_ok=True); tot = 0

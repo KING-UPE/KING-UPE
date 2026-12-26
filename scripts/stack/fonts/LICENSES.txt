@@ -13,3 +13,7 @@ This Font Software is licensed under the SIL Open Font License, Version 1.1.
 Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+== icons.json
+Technology logos: Simple Icons (CC0 1.0). LinkedIn, home and envelope: Bootstrap Icons (MIT, Copyright 2019-2024 The Bootstrap Authors).
+The logos belong to their owners and only show which tools the projects use.

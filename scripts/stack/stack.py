@@ -1,14 +1,14 @@
-"""Upendra's profile, drawn as the full stack: scroll down from the desk to the silicon."""
+"""Upendra's profile, drawn as the full stack: scroll down from the desk to the ports."""
 from lib import *
 import re, sys
 CREAM, LAMP, INK = "#fbe9cf", "#ffdc94", "#0a1024"
-Y = [0, 820, 1470, 2050, 2600, 3080, 3680, 4240]          # where each floor starts
+Y = [0, 820, 1470, 2050, 2600, 3080, 3680, 4240, 4880, 5440, 5810, 6320]          # where each floor starts
 defs, css, layers = [], [], []
 def L(k, s): layers.append((k, s))
 def kf(name, frames, dur, ease="linear", extra=""): css.append(f"@keyframes {name}{{{frames}}}.{name}{{animation:{name} {dur}s {ease} infinite;{extra}}}")
 FB = "transform-box:fill-box;transform-origin:center;"
 defs.append('<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.6" fill="#fff" fill-opacity=".09"/></pattern>')
-ROOM = {1:("#0c1330","#1c2047"),2:("#3b2f60","#6a4a74"),3:("#164250","#0e2b38"),4:("#23507a","#173556"),5:("#1a5f69","#114652"),6:("#0f4159","#0a2b40"),7:("#07302b","#041a18")}
+ROOM = {1:("#0c1330","#1c2047"),2:("#3b2f60","#6a4a74"),3:("#164250","#0e2b38"),4:("#23507a","#173556"),5:("#1a5f69","#114652"),6:("#0f4159","#0a2b40"),7:("#07302b","#041a18"),8:("#4b2c40","#71433f"),9:("#1d2b55","#27406b"),10:("#22305a","#1b2547"),11:("#33224f","#553058")}
 for k,(a,b) in ROOM.items():
     defs.append(grad(f"rm{k}", Y[k-1], Y[k], [(0,a),(1,b)]))
     L(k, f'<rect x="-1" y="{Y[k-1]-1}" width="1002" height="{Y[k]-Y[k-1]+2}" fill="url(#rm{k})"/>'+(f'<rect y="{Y[k-1]}" width="1000" height="{Y[k]-Y[k-1]}" fill="url(#dots)"/>' if k != 7 else ""))
@@ -238,9 +238,9 @@ e += f'<path d="M{bx-91},{ty}H{bx+91}" stroke="#d9c3a0" stroke-width="12" stroke
 for k in range(3): e += f'<path class="pu" style="animation-delay:-{k*2.5}s" d="M{bx-200},{ty-12}A200,200 0 0 1 {bx+200},{ty-12}" fill="none" stroke="{LAMP}" stroke-width="5" stroke-linecap="round"/>'
 e += f'<path d="M{bx},{ty}v-34" stroke="#d9c3a0" stroke-width="7"/><circle class="bl" cx="{bx}" cy="{ty-38}" r="12" fill="#fff1c4"/>'
 ax, ay = 116, 3612
-e += f'<g stroke-width="6" stroke-linecap="round" fill="none"><path d="M{ax},{ay}V{ay-62}" stroke="#8fb6ff"/><path d="M{ax},{ay}l54,20" stroke="#e58578"/><path d="M{ax},{ay}l-42,24" stroke="#8fd3a8"/></g>'+mono("Z",ax-6,ay-72,20,"#8fb6ff")+mono("X",ax+62,ay+30,20,"#e58578")+mono("Y",ax-64,ay+32,20,"#8fd3a8")
+e += f'<g stroke-width="6" stroke-linecap="round" fill="none"><path d="M{ax},{ay}V{ay-62}" stroke="#8fd3a8"/><path d="M{ax},{ay}l54,20" stroke="#e58578"/><path d="M{ax},{ay}l-42,24" stroke="#8fb6ff"/></g>'+mono("Y",ax-6,ay-72,20,"#8fd3a8")+mono("X",ax+62,ay+30,20,"#e58578")+mono("Z",ax-64,ay+32,20,"#8fb6ff")
 cable(6, f"M650,{Y[5]}V3160M650,{Y[6]-46}V{Y[6]+2}")
-L(6, e+title("Blue Signal", 64, 3222, 92)+body(["A factory game in Unreal", "Engine 5. Build a tower,", "call home. Two of five", "phases are playable."], 67, 3274, 31))
+L(6, e+title("Blue Signal", 64, 3222, 92)+body(["A factory game I'm building", "in Unity. You crash on an", "ocean planet and build a", "tower to call home."], 67, 3274, 31))
 
 # ================================================================== 7 silicon: Huntress CTF, one pin per solved challenge
 slab(7, "silicon")
@@ -275,22 +275,137 @@ css.append("@keyframes fw{from{transform:skewY(-4deg) scaleX(1)}to{transform:ske
 c7 += f'<path d="M{cx-34},{cy+34}V{cy-52}" stroke="#e8d3b4" stroke-width="7" stroke-linecap="round"/><path class="fw" d="M{cx-31},{cy-50}q22,-11 42,0t40,0l-12,24l12,24q-20,11 -40,0t-42,0Z" fill="#e2735f"/>'+mono("65/65", cx, cy+68, 24, "#a8ecd6", anchor="middle")
 L(7, c7+title("Huntress CTF", 566, 3930, 74)+body(["All 65 challenges solved,", "one light for each. 35th", "of 6,951 teams, with", "team Zero_Day."], 569, 3980, 31))
 top = min(y for x,y in led if abs(x-cx) < 3)
-cable(7, f"M650,{Y[6]}V{Y[6]+32}Q650,{Y[6]+46} 636,{Y[6]+46}H{cx+14}Q{cx},{Y[6]+46} {cx},{Y[6]+60}V{top:.0f}")
+cable(7, f"M650,{Y[6]}V{Y[6]+32}Q650,{Y[6]+46} 636,{Y[6]+46}H{cx+14}Q{cx},{Y[6]+46} {cx},{Y[6]+60}V{top:.0f}M650,{Y[6]+46}H960Q974,{Y[6]+46} 974,{Y[6]+60}V{Y[7]+2}")
 
-TILES = [("1-desk",0,W,1),("2-wakemeup",0,W,2),("3-devdeck",0,W,3),("4-flux",0,W,4),("5a-sortflow",0,333.33,5),("5b-goalgains",333.33,333.34,5),("5c-alphabetz",666.67,333.33,5),("6-bluesignal",0,W,6),("7-ctf",0,W,7)]
+import json
+ICONS = json.loads((HERE/"icons.json").read_text())
+SOFT = "#f7ead6"          # near-black logos are drawn in cream
+TINT = dict(react="#6fd9f5", typescript="#5f9fee", javascript="#f3dd62", nodedotjs="#7fc56b", tailwindcss="#3ec8e2", prisma="#c5d0ee", postgresql="#86a3fa",
+    tauri="#55d6e4", kotlin="#a78bff", jetpackcompose="#7fb0ff", android="#67dd9d", firebase="#ff935a", python="#85b8ea", supabase="#62d9a5",
+    mongodb="#74c871", mysql="#86b8de", php="#abb0e4", vite="#b98aff", html5="#f58158", css="#ab8bdc", git="#f47a58", youtube="#f4705f")
+def icon(k, cx, cy, size, fill=None):
+    i = ICONS[k]; b = i.get("box", 24); q = size/b
+    return f'<path transform="translate({n(cx-size/2)},{n(cy-size/2)}) scale({q:.3f})" fill="{fill or TINT.get(k, SOFT)}" d="{i["d"]}"/>'
+
+# ================================================================== 8 node_modules: the tools, on two conveyor belts
+A = Y[7]; slab(8, "node_modules"); cable(8, f"M974,{A}V{Y[8]+2}")
+BELT = [("react nextdotjs typescript javascript nodedotjs tailwindcss prisma postgresql rust tauri unity kotlin jetpackcompose android".split(), A+400, -1),
+        ("openjdk firebase python supabase mongodb mysql express socketdotio webrtc vite php html5 css git".split(), A+594, 1)]
+PITCH, CW, CH, SPEED = 168, 138, 138, 34
+defs.append(rad("wh", 330, A+300, 620, [(0,LAMP,.2),(.55,"#ffb877",.07),(1,"#ffb877",0)]))
+defs.append(grad("bm", 0, 1, [(0,"#8ff0c4",.55),(1,"#8ff0c4",0)]))
+pk = f'<circle cx="330" cy="{A+300}" r="620" fill="url(#wh)"/>'
+pk += title("Built with", 64, A+138, 92)+body(["The tools inside my projects,", "always on the move."], 500, A+100, 31)
+SX = 770                                   # the scanner on the top belt
+for b, (names, by, way) in enumerate(BELT):
+    span = PITCH*len(names); dur = span/SPEED; one = ""
+    for i, k in enumerate(names):
+        x, y = i*PITCH, by-CH; nm = ICONS[k]["name"]; cx_ = x+CW/2
+        one += (f'<rect x="{x}" y="{y}" width="{CW}" height="{CH}" rx="11" fill="#151b3c"/><path d="M{x},{y+24}V{y+11}a11,11 0 0 1 11,-11H{x+CW-11}a11,11 0 0 1 11,11V{y+24}Z" fill="#2a3163"/>'
+                f'<rect x="{n(cx_-19)}" y="{y+8}" width="38" height="8" rx="4" fill="#0b1028"/><rect x="{x+1}" y="{y+1}" width="{CW-2}" height="{CH-2}" rx="10" fill="none" stroke="#a9b6f0" stroke-opacity=".3" stroke-width="2"/>'
+                +icon(k, cx_, y+66, 78 if k == "mysql" else 60)+body([nm], cx_, y+124, 24, anchor="middle"))
+    a, z = (0, -span) if way < 0 else (-span, 0)
+    css.append(f"@keyframes b{b}{{from{{transform:translateX({a}px)}}to{{transform:translateX({z}px)}}}}.b{b}{{animation:b{b} {dur:.2f}s linear infinite}}")
+    beam = ""
+    if b == 0:                              # back half of the scanner, behind the crates
+        beam = f'<path d="M{SX-52},{by}V{by-190}H{SX+52}V{by}" fill="none" stroke="#2b1b33" stroke-width="16" stroke-linejoin="round"/>'
+    copies = f'<g id="c{b}">{one}</g><use href="#c{b}" x="{span}"/>'
+    pk += beam+f'<g class="b{b}">{copies}</g>'
+    if b == 0:
+        T_ = PITCH/SPEED; off = ((SX-CW/2) % PITCH)/SPEED        # a crate is under the lamp every T_ seconds
+        css.append(f"@keyframes sc{{0%,100%{{opacity:1}}26%,76%{{opacity:.12}}}}.sc{{animation:sc {T_:.4f}s ease-in-out -{off:.3f}s infinite}}")
+        pk += (f'<g class="sc"><path d="M{SX-24},{by-184}H{SX+24}L{SX+66},{by}H{SX-66}Z" fill="#8ff0c4" fill-opacity=".2"/></g>'
+               f'<path d="M{SX-84},{by+6}V{by-196}a14,14 0 0 1 14,-14H{SX+70}a14,14 0 0 1 14,14V{by+6}" fill="none" stroke="#3a2340" stroke-width="20"/><path d="M{SX-84},{by+6}V{by-196}a14,14 0 0 1 14,-14H{SX+70}a14,14 0 0 1 14,14V{by+6}" fill="none" stroke="#d9a07c" stroke-opacity=".5" stroke-width="3"/>'
+               f'<rect x="{SX-40}" y="{by-224}" width="80" height="34" rx="9" fill="{INK}"/><path class="sc" d="M{SX-11},{by-207}l8,8l15,-16" fill="none" stroke="#8ff0c4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    # belt: the ticks move at exactly the speed of the crates
+    css.append(f"@keyframes t{b}{{to{{stroke-dashoffset:{42 if way<0 else -42}}}}}.t{b}{{animation:t{b} {42/SPEED:.4f}s linear infinite}}")
+    pk += f'<rect x="-2" y="{by}" width="1004" height="30" fill="#1a1230"/><path d="M-2,{by+1.5}H1002" stroke="#d9a07c" stroke-opacity=".55" stroke-width="3"/><path class="t{b}" d="M-42,{by+16}H1042" stroke="#e8b48c" stroke-opacity=".38" stroke-width="7" stroke-dasharray="14 28"/>'
+L(8, pk)
+
+# ================================================================== 9 docs: one book per project
+B_ = Y[8]; slab(9, "docs"); cable(9, f"M974,{B_}V{Y[9]+2}")
+defs.append(rad("bk", 500, B_+390, 620, [(0,LAMP,.2),(.6,"#7f9fe0",.08),(1,"#7f9fe0",0)]))
+SH = Y[9]-34                               # top of the shelf board
+L(9, f'<circle cx="500" cy="{B_+390}" r="620" fill="url(#bk)"/><rect x="-2" y="{SH}" width="1004" height="16" fill="#7a4d45"/><rect x="-2" y="{SH+16}" width="1004" height="20" fill="#4b2f3a"/><path d="M-2,{SH+1.5}H1002" stroke="#f0b98f" stroke-opacity=".5" stroke-width="3"/>')
+L("9-docs", title("How it works", 64, B_+138, 92)+body(["Pick a book to see", "how it was built."], 612, B_+100, 31))
+BOOKS = [("9a-wakemeup","WakeMeUp","#6d4a80",322,["kotlin","jetpackcompose"]),("9b-devdeck","DevDeck","#1f6a72",296,["rust","tauri"]),("9c-flux","FluX","#2f6bab",334,["nextdotjs","webrtc"]),
+         ("9d-bluesignal","Blue Signal","#24506b",312,["unity"]),("9e-sortflow","SortFlow","#b5597a",290,["javascript","css"]),("9f-goalgains","GoalGains","#c96a55",326,["openjdk","firebase"]),("9g-alphabetz","AlphaBetz","#4a54a0",304,["react","vite"])]
+BW = 1000/7
+for i, (f, nm, col, h, ic) in enumerate(BOOKS):
+    x0 = i*BW+5; w = BW-10; y = SH-h; mx = x0+w/2; g = i*2.0
+    css.append(f"@keyframes u{i}{{0%,18%,100%{{transform:translateY(0)}}7%,11%{{transform:translateY(-20px)}}}}.u{i}{{animation:u{i} 14s cubic-bezier(.45,0,.35,1) -{(14-g)%14:.1f}s infinite}}")
+    defs.append(f'<linearGradient id="sp{i}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".16" stop-color="#fff" stop-opacity=".13"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>')
+    sz = min(60, 60*(h-150)/TITLE.width(nm, 60)); ty_ = y+46
+    bk = (f'<path d="M{n(x0)},{SH}V{y+9}q0,-9 9,-9H{n(x0+w-9)}q9,0 9,9V{SH}Z" fill="{col}"/><path d="M{n(x0)},{SH}V{y+9}q0,-9 9,-9H{n(x0+w-9)}q9,0 9,9V{SH}Z" fill="url(#sp{i})"/>'
+          f'<path d="M{n(x0)},{y+24}h{n(w)}m0,8h-{n(w)}M{n(x0)},{SH-100}h{n(w)}m0,8h-{n(w)}" stroke="{LAMP}" stroke-opacity=".6" stroke-width="2.6"/>'
+          f'<path transform="translate({n(mx)},{n(ty_)}) rotate(90)" fill="{CREAM}" d="{TITLE.path(nm, 0, sz*.27, sz)}"/>'
+          +"".join(icon(q_, mx+(j-(len(ic)-1)/2)*50, SH-46, 36, SOFT) for j,q_ in enumerate(ic)))
+    L(f, f'<g class="u{i}">{bk}</g>')
+
+# ================================================================== 10 logs: two posts, straight off the printer
+C_ = Y[9]; slab(10, "logs"); cable(10, f"M974,{C_}V{Y[10]+2}")
+css.append("@keyframes pr{from{transform:translateY(-9px)}to{transform:translateY(7px)}}.pr{animation:pr 5.2s ease-in-out infinite alternate}.pr2{animation:pr 6.1s ease-in-out -2.4s infinite alternate}")
+POST = [("10a-post", 26, "pr", ["Why I built an", "ultra-lightweight Rust", "and Tauri desktop", "command center"]), ("10b-post", 508, "pr2", ["How I built a", "zero-install P2P file", "transfer engine", "in the browser"])]
+for f, x, cl, ln in POST:
+    w = 446; y0, y1 = C_+80, Y[10]-26; z = "".join(f"l-{w/20:.1f},{'-9' if q%2 else '9'}" for q in range(20))
+    bars = "".join(f'<rect x="{x+34}" y="{yy}" width="{w-68}" height="25" fill="#d3e5d6"/>' for yy in range(C_+104, y1-20, 50))
+    holes = "".join(f'<circle cx="{x+q}" cy="{yy}" r="5.5" fill="#22305a"/>' for q in (17, w-17) for yy in range(C_+94, y1-4, 25))
+    pp = f'<path d="M{x},{y0-20}H{x+w}V{y1}{z}Z" fill="#fbf1de"/>{bars}<path d="M{x+34},{y0-20}V{y1}M{x+w-34},{y0-20}V{y1}" stroke="#b9a98d" stroke-width="2" stroke-dasharray="4 6"/>{holes}'
+    pp += body(ln, x+52, C_+136, 30, "#1d2547", lead=1.24)+icon("devdotto", x+68, y1-32, 32, "#1d2547")+body(["Read it on DEV"], x+96, y1-24, 24, "#41507e")
+    L(f, f'<rect x="{x-12}" y="{C_+56}" width="{w+24}" height="30" rx="8" fill="#0f1530"/>')
+    defs.append(f'<clipPath id="cp{x}"><rect x="{x-12}" y="{C_+76}" width="{w+24}" height="400"/></clipPath>')
+    L(f, f'<g clip-path="url(#cp{x})"><g class="{cl}">{pp}</g></g><rect x="{x-12}" y="{C_+56}" width="{w+24}" height="24" rx="8" fill="#0f1530"/><path d="M{x+4},{C_+58}H{x+w-4}" stroke="#a9b6f0" stroke-opacity=".3" stroke-width="2"/><circle class="se" cx="{x+w-12}" cy="{C_+68}" r="4.5" fill="#8ff0c4"/>')
+
+# ================================================================== 11 ports: where to find me
+D_ = Y[10]; slab(11, "ports")
+BUS = D_+262
+defs.append(rad("pt", 500, BUS+60, 640, [(0,LAMP,.24),(.55,"#ff9f8a",.08),(1,"#ff9f8a",0)]))
+L(11, f'<circle cx="500" cy="{BUS+60}" r="640" fill="url(#pt)"/><rect x="-1" y="{Y[11]-18}" width="1002" height="20" fill="{INK}"/>')
+PORT = [("11a-portfolio","home"),("11b-linkedin","linkedin"),("11c-dev","devdotto"),("11d-youtube","youtube"),("11e-x","x"),("11f-email","mail")]
+PW = 1000/6; drops = "".join(f"M{n((i+.5)*PW)},{BUS}V{BUS+34}" for i in range(6))
+cable(11, f"M974,{D_}V{BUS-14}Q974,{BUS} 960,{BUS}H{n(PW/2)}{drops}")
+L("11-ports", title("Open ports", 64, D_+138, 92)+body(["Software engineer from Sri Lanka. Full stack developer", "at W3S Solutions, final-year Computer Science student."], 67, D_+182, 29, lead=1.3))
+for i, (f, k) in enumerate(PORT):
+    mx = (i+.5)*PW; y = BUS+34; w = 126; rr_ = random.Random(i+40)
+    for q in (0,1):
+        fr = sorted(rr_.sample(range(4,96,4), 6)); s_ = "0%{opacity:.25}"+"".join(f"{a}%{{opacity:{1 if j%2==0 else .25}}}" for j,a in enumerate(fr))+"100%{opacity:.25}"
+        css.append(f"@keyframes l{i}{q}{{{s_}}}.l{i}{q}{{animation:l{i}{q} {3.4+q*1.3+i*.37:.2f}s steps(1,end) infinite}}")
+    pt = (f'<rect x="{n(mx-w/2)}" y="{y}" width="{w}" height="146" rx="13" fill="#151b3c"/><rect x="{n(mx-w/2+1)}" y="{y+1}" width="{w-2}" height="144" rx="12" fill="none" stroke="#d6b7ea" stroke-opacity=".38" stroke-width="2"/>'
+          f'<path d="M{n(mx-26)},{y+40}V{y+8}H{n(mx+26)}V{y+40}Z" fill="#060a1a"/><path d="M{n(mx-20)},{y-6}h40v36h-40Z" fill="#e8d3b4"/><path d="M{n(mx-8)},{y-18}h16v14h-16Z" fill="#c9ad86"/><path d="M{n(mx-12)},{y+30}v-12m8,12v-12m8,12v-12m8,12v-12" stroke="#a5824f" stroke-width="3"/>'
+          f'<circle class="l{i}0" cx="{n(mx-45)}" cy="{y+20}" r="6" fill="#8ff0c4"/><circle class="l{i}1" cx="{n(mx+45)}" cy="{y+20}" r="6" fill="{LAMP}"/>'
+          +icon(k, mx, y+92, 58, SOFT)+body([ICONS[k]["name"]], mx, y+184, 28, anchor="middle"))
+    L(f, pt)
+
+# ================================================================== the button that opens the 3D tower
+KB = Y[11]+40
+css.append("@keyframes ro{to{stroke-dashoffset:-88}}.ro{animation:ro 3.4s linear infinite}")
+kq = f'<rect x="2" y="{KB+2}" width="616" height="106" rx="16" fill="#0f4159"/><rect x="2" y="{KB+2}" width="616" height="106" rx="16" fill="none" stroke="#9cc9cf" stroke-opacity=".5" stroke-width="3"/>'
+kq += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M44,{KB+82}L56,{KB+54}H84L96,{KB+82}ZL84,{KB+54}M96,{KB+82}L56,{KB+54}" stroke="#d9c3a0" stroke-width="4.5"/><path d="M56,{KB+54}L64,{KB+28}H76L84,{KB+54}L64,{KB+28}M56,{KB+54}L76,{KB+28}" stroke="#a9e4e8" stroke-width="2.6" stroke-dasharray="4 5"/><path class="ro" d="M28,{KB+72}a42,14 0 0 0 84,0a42,14 0 0 0 -84,0" stroke="{LAMP}" stroke-width="3.6" stroke-dasharray="62 26" pathLength="176"/></g>'
+kq += body(["Turn the Blue Signal tower in 3D"], 140, KB+66, 32, CREAM)
+L("12-tower", kq)
+
+T_1 = lambda name, k: (name, 0, Y[k-1], W, Y[k]-Y[k-1], [k])
+TILES = [T_1("1-desk",1), T_1("2-wakemeup",2), T_1("3-devdeck",3), T_1("4-flux",4),
+    ("5a-sortflow",0,Y[4],333.33,480,[5]), ("5b-goalgains",333.33,Y[4],333.34,480,[5]), ("5c-alphabetz",666.67,Y[4],333.33,480,[5]),
+    T_1("6-bluesignal",6), T_1("7-ctf",7), T_1("8-tools",8), ("9-docs",0,B_,W,190,[9,"9-docs"])]
+TILES += [(b[0], i*BW, B_+190, BW, Y[9]-B_-190, [9,b[0]]) for i,b in enumerate(BOOKS)]
+TILES += [("10a-post",0,C_,W/2,Y[10]-C_,[10,"10a-post"]), ("10b-post",W/2,C_,W/2,Y[10]-C_,[10,"10b-post"]), ("11-ports",0,D_,W,232,[11,"11-ports"])]
+TILES += [("12-tower",0,KB,620,110,["12-tower"])]
+TILES += [(p_[0], i*PW, D_+232, PW, Y[11]-D_-232, [11,p_[0]]) for i,p_ in enumerate(PORT)]
 def write(out):
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True); tot = 0
     alld = {re.search(r'id="([^"]+)"', d_).group(1): d_ for d_ in defs if d_}
-    for name, x, w, k in TILES:
-        y, h = Y[k-1], Y[k]-Y[k-1]; parts = [s_ for q,s_ in layers if q == k]
+    for name, x, y, w, h, ks in TILES:
+        parts = [s_ for q,s_ in layers if q in ks]
         if name[0] == "5":   # keep only this column's own drawing
             keep = {"5a":0,"5b":1,"5c":2}[name[:2]]; own = [p_ for p_ in parts if any(f'd="{TITLE.path(t_[1], t_[0], 2726, 58)}"' in p_ for t_ in TX)]
             parts = [p_ for p_ in parts if p_ not in own or p_ is own[keep]]
         g_ = "".join(parts)
         need = set(re.findall(r'url\(#([^)]+)\)', g_)); cl = {c for m in re.findall(r'class="([^"]+)"', g_) for c in m.split()}
-        st = "".join(c for c in css if re.search(r"\}\.([a-z0-9]+)\{", c).group(1) in cl)+"@media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}"
-        rr = 'rx="22"' if False else ""
-        (out/f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w}" height="{h}"><style>{st}</style><defs>{"".join(alld[i] for i in alld if i in need)}</defs>{g_}</svg>\n', encoding="utf-8")
-        print(name, round((out/f"{name}.svg").stat().st_size/1024), "KB", end="; ")
-    print()
+        st = "".join(c for c in css if cl & set(re.findall(r"\}\.([a-z0-9]+)\{", c)))+"@media(prefers-reduced-motion:reduce){*{animation-play-state:paused!important}}"
+        t_ = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{n2(x)} {n2(y)} {n2(w)} {n2(h)}" width="{n2(w)}" height="{n2(h)}"><style>{st}</style><defs>{"".join(alld[i] for i in alld if i in need)}</defs>{g_}</svg>\n'
+        (out/f"{name}.svg").write_text(t_, encoding="utf-8"); tot += len(t_)
+        print(name, round(len(t_)/1024), "KB", end="; ")
+    print("total", round(tot/1024), "KB")
+n2 = lambda v: ("%.2f" % v).rstrip("0").rstrip(".")
 if __name__ == "__main__": write(Path(sys.argv[1]) if len(sys.argv) > 1 else HERE/"out")
